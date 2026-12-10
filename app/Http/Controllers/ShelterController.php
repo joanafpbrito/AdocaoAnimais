@@ -10,7 +10,7 @@ class ShelterController extends Controller
 {
     public function index(Request $request): View
     {
-        $shelters = Shelter::all()->get();
+        $shelters = Shelter::all();
             
         return view('shelters.index', [ 
             'shelters' => $shelters
