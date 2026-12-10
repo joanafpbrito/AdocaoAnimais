@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Animal;
+use App\Models\Shelter;
 use Illuminate\View\View;
 
 class AnimalController extends Controller
@@ -27,6 +28,7 @@ class AnimalController extends Controller
 
     public function show(Animal $animal):View
     {
+        $animal->load('shelter');
         return view('animals.show', [
             'animal' => $animal
         ]);

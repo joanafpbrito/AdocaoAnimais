@@ -19,6 +19,7 @@ class ShelterController extends Controller
 
     public function show(Shelter $shelter):View
     {
+        $shelter->load('animals');
         return view('shelters.show', [
             'shelter' => $shelter
         ]);

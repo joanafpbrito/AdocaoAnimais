@@ -10,6 +10,7 @@
         <p>{{ $animal->race }}</p>
         <p>{{ $animal->gender }}</p>
         <p>{{ $animal->description }}</p>
+        <a href="{{ route('shelters.show', $animal->shelter) }}">{{ $animal->shelter->name }}</a>
     </article>
 </div>
 @endsection
