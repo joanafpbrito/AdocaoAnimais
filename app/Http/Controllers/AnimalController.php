@@ -27,7 +27,7 @@ class AnimalController extends Controller
 
     public function show(Animal $animal):View
     {
-        return view('animal.show', [
+        return view('animals.show', [
             'animal' => $animal
         ]);
     }

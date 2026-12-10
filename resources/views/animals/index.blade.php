@@ -1,11 +1,6 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
+@extends ('layouts.app')
+@section ('title', 'Animals')
+@section ('content')
 <h1>Animais para adoção</h1>
 <nav>
     <a href="{{ route('animals.index') }}" @class(['ativo' => ! $species])>Todas</a>
@@ -34,6 +29,4 @@
         <p>Não há animais para a espécie «{{ $species }}».</p>
     @endforelse
 </div>
-    
-</body>
-</html>
+@endsection
