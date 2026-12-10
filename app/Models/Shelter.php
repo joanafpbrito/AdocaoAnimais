@@ -21,4 +21,9 @@ class Shelter extends Model
             'email' => 'string',
         ];
     }
+
+    public function animals(): HasMany
+    {
+        return $this->hasMany(Animal::class);
+    }
 }

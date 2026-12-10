@@ -13,5 +13,6 @@
         </p>
 </article>
     @endforeach
+    
 </div>
 @endsection

@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 #[Table('animals')]
 #[Fillable([
     'name', 'species', 'race', 'gender', 'age',
-    'entry_date', 'description', 'adopted',
+    'entry_date', 'description', 'adopted', 'shelter_id'
 ])]
 
 class Animal extends Model
@@ -19,6 +19,11 @@ class Animal extends Model
             'entry_date' => 'date',
             'adopted' => 'boolean',
         ];
+    }
+
+    public function shelter(): BelongsTo
+    {
+        return $this->belongsTo(Shelter::class);
     }
    
 }
