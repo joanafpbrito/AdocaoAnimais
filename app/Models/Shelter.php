@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Table('shelters')]
-#[Fillable(['name', 'adress', 'zip_code', 'city', 'phone', 'email'])]
+#[Fillable(['name', 'address', 'zip_code', 'city', 'phone', 'email'])]
 
 class Shelter extends Model
 {
@@ -14,7 +14,7 @@ class Shelter extends Model
     {
         return [
             'name' => 'string',
-            'adress' => 'string',
+            'address' => 'string',
             'zip_code' => 'string',
             'city' => 'string',
             'phone' => 'string',

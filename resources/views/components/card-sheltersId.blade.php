@@ -10,7 +10,7 @@
     </h3>
     @if ($detailed)
         <p><strong>Address:</strong></p>
-        <p>{{ $shelter->adress }}</p>
+        <p>{{ $shelter->address }}</p>
         <p>{{ $shelter->zip_code ?? 'Zip Code not specified' }}</p>
     @endif
         <p>{{ $shelter->city ?? 'City not specified' }}</p>

@@ -21,10 +21,10 @@ class ShelterSeeder extends Seeder
             ['Patinhas e Patudos - Associação dos Amigos dos Animais de Oliveira de Azeméis','Caminho do Paço Velho, s/n','3720-161','Oliveira de Azeméis','911780750','associacaopatinhasepatudos@gmail.com'],
         ];
 
-        foreach ($shelters as [$name, $adress, $zip_code, $city, $phone, $email]) {
+        foreach ($shelters as [$name, $address, $zip_code, $city, $phone, $email]) {
             Shelter::create([
                 'name' => $name,
-                'adress' => $adress,
+                'address' => $address,
                 'zip_code' => $zip_code,
                 'city' => $city,
                 'phone' => $phone,
