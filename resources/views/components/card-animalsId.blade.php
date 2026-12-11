@@ -11,11 +11,11 @@
     <p>{{ $animal->species }}</p>
     <p>{{ $animal->race ?? 'Not defined' }}</p>
     @if ($detailed)
-    <p>{{ $animal->gender === 'M' ? 'Male' : 'Female' }}</p>
+    <p>{{ $animal->gender_label}}</p>
     @endif
-    <p>{{ $animal->age !== null ? $animal->age . ' years old' : 'Age not specified' }}</p>
+    <p>{{ $animal->age_label}}</p>
     @if ($detailed)
-    <p>{{ $animal->adopted ? 'This baby has met his family' : 'This baby is available for adoption' }}</p>
+    <p>{{ $animal->adoption_status_label}}</p>
     @endif
 
     @if ($detailed)
