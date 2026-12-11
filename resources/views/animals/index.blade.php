@@ -15,7 +15,7 @@
         <x-card-animalsId :animal="$animal" />
     @empty 
         <x-card-alert type="warning">
-            <p>There are no animals for the species «{{ $species }}».</p> 
+            There are no animals for the species «{{ $species }}».
         </x-card-alert>
     @endforelse
 </div>

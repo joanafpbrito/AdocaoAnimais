@@ -7,7 +7,7 @@
         <x-card-sheltersId :shelter="$shelter"/>
     @empty
     <x-card-alert type="warning">
-        <p> There are no shelters registered. </p>
+        There are no shelters registered.
     </x-card-alert>
     @endforelse
 </div>

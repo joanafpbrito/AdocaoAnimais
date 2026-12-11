@@ -11,7 +11,7 @@
             <x-card-animalsId :animal="$animal" />
         @empty
             <x-card-alert type="warning">
-                <p>There are no animals registered in this shelter.</p> 
+                There are no animals registered in this shelter.
             </x-card-alert>
         @endforelse
     </section>

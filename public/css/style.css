@@ -107,6 +107,33 @@ article h3 a:hover {
     flex-direction: column;
 }
 
+.card-alert {
+    padding: 1rem 1rem;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-size: 0.95rem;
+}
+
+.card-alert--info {
+    color: #245579;
+    background-color: #e8f3fa;
+    border-color: #b8d9ed;
+}
+
+.card-alert--warning {
+    color: #795b12;
+    background-color: #fff6dc;
+    border-color: #f0d98c;
+}
+
+.card-alert--error {
+    color: #842d35;
+    background-color: #fbeaec;
+    border-color: #edbdc2;
+}
+
 a {
     transition: color 0.3s;
 }

@@ -27,7 +27,9 @@
                 <a href="{{ route('shelters.show', $animal->shelter) }}">{{ $animal->shelter->name }}</a>
             </p>
         @else
-            <x-card-alert type="warning">Shelter not specified.</x-card-alert>
+            <x-card-alert type="warning">
+                Shelter not specified.
+            </x-card-alert>
         @endif
     @endif
 </article>
