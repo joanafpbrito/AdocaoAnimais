@@ -9,7 +9,6 @@ body {
     background-color: #f5f7f6;
     color: #333;
     line-height: 1.6;
-
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -51,6 +50,15 @@ nav ul a {
 nav ul a:hover,
 nav ul a.ativo {
     color: #a8d5b5;
+}
+
+select {
+    cursor: pointer;
+    border: 1px solid #a8d5b5;
+    border-radius: 6%;
+    padding: 2px 35px;
+    margin-bottom: 5px;
+    color: #263f36;
 }
 
 main {
@@ -96,6 +104,13 @@ article h3 a:hover {
     color: #6b9b7c;
 }
 
+hr {
+    color:#365b4b;
+    margin: 40px 0;
+}
+
+/* Grid layout */
+
 .grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -106,6 +121,8 @@ article h3 a:hover {
     display: flex;
     flex-direction: column;
 }
+
+/* Alert Card */
 
 .card-alert {
     padding: 1rem 1rem;
@@ -145,6 +162,8 @@ main a {
 main a:hover {
     color: #263f36;
 }
+
+/* Footer */
 
 footer {
     background-color: #263f36;

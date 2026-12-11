@@ -4,10 +4,16 @@
 
 <h1>Animals</h1>
 <nav>
-    <a href="{{ route('animals.index') }}" @class(['ativo' => ! $species])>All</a>
-    @foreach ($species_type as $e)
-        <a href="{{ route('animals.index', ['species' => $e]) }}" @class(['ativo' => $e === $species])>{{ $e }}</a>
-    @endforeach
+    <form action="{{ route('animals.index') }}" method="GET">
+        <select name="species" id="species" onchange="this.form.submit()">
+            <option value="">All</option>
+            @foreach ($species_type as $e)
+                <option value="{{ $e }}" @selected($e === $species)>
+                    {{ $e }}
+                </option>
+            @endforeach
+        </select>
+    </form>
 </nav>
 
 <div class="grid">

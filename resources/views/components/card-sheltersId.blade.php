@@ -1,13 +1,13 @@
 @props(['shelter', 'detailed' => false])
 
 <article class="{{ $detailed ? '' : 'card-grid'}}">
-    <h3>
-         @if ($detailed)
-            {{ $shelter->name }}
-         @else
-            <a href="{{ route('shelters.show', $shelter) }}">{{ $shelter->name }}</a>
-        @endif
-    </h3>
+    
+    @if ($detailed)
+        <span></span>
+    @else
+        <h3><a href="{{ route('shelters.show', $shelter) }}">{{ $shelter->name }}</a></h3>
+    @endif
+    
     @if ($detailed)
         <p><strong>Address:</strong></p>
         <p>{{ $shelter->address }}</p>
