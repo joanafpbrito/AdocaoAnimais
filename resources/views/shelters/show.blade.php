@@ -1,14 +1,9 @@
 @extends('layouts.app')
 @section('title', $shelter->name)
 @section('content')
-    <h1>{{ $shelter->name }}</h1>
-    <section>
-        <h2>Contact Information</h2>
-        <p><strong>Address:</strong>{{ $shelter->address }}</p>
-        <p><strong>City:</strong>{{ $shelter->city ?? 'City not specified' }}</p>
-        <p><strong>Phone:</strong>{{ $shelter->phone ?? 'Phone not specified' }}</p>
-        <p><strong>Email:</strong>{{ $shelter->email ?? 'Email not specified' }}</p>
-    </section>
+<div>
+    <a href="{{ route('shelters.index') }}">Back to shelters</a>
+    <x-card-sheltersId :shelter="$shelter" detailed/>
     <hr>
     <section>
         <h2>Our Animals</h2>
@@ -20,5 +15,5 @@
             </x-card-alert>
         @endforelse
     </section>
-    <a href="{{ route('shelters.index') }}">Back to shelters</a>
+</div>
 @endsection
