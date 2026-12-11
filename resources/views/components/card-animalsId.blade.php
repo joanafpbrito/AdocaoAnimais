@@ -1,6 +1,6 @@
 @props(['animal', 'detailed' => false])
 
-<article>
+<article class="{{ $detailed ? '' : 'card-grid'}}">
     <h3>
         @if ($detailed)
             {{ $animal->name }}

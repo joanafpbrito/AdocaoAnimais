@@ -10,7 +10,7 @@
     @endforeach
 </nav>
 
-<div>
+<div class="grid">
     @forelse ($animals as $animal)
         <x-card-animalsId :animal="$animal" />
     @empty 

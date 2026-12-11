@@ -96,9 +96,15 @@ article h3 a:hover {
     color: #6b9b7c;
 }
 
-.meta {
-    color: #777;
-    font-size: 0.9rem;
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.card-grid {
+    display: flex;
+    flex-direction: column;
 }
 
 a {

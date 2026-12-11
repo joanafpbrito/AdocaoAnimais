@@ -2,7 +2,7 @@
 @section ('title', 'Shelters')
 @section ('content')
 <h1>Shelters</h1>
- <div>
+ <div class="grid">
     @forelse ($shelters as $shelter)
         <x-card-sheltersId :shelter="$shelter"/>
     @empty
