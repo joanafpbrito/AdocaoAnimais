@@ -21,23 +21,6 @@ laravel -v
 node -v
 npm -v
 
-# Database
-
-New Database:
-
-php artisan migrate -> new migrations only
-php artisan db:seed -> seed all database *Do not run php artisan db:seed in database that already has data, it will duplicate.
-php artisan db:seed --class=ShelterSeeder -> seed only shelters table
-php artisan db:seed --class=AnimalsSeeder -> seed only animals table
-php artisan migrate:fresh --seed -> delete all and seed again
-
-IMPORTANT:
-You cannot fresh seed this project. Seeders are not compatible with posterior migrations and changes! see migration \AdocaoAnimais\database\migrations\2026_12_11_193927_rename_age_to_age_months_in_animals_table.php
-
-Database Structure:
-- 'shelters' (1): id(auto-increment), name, address, zip_code, city, phone, email
-- 'animals' (N): id(auto-increment), name, species, race, gender, age_months, entry_date, description, adopted, shelter_id(FK shelter)
-
 # Run the Project
 
 git clone https://github.com/joanafpbrito/AdocaoAnimais.git
@@ -48,16 +31,39 @@ composer install
 copy .env.example .env
 php artisan key:generate
 
+Open .env
+DB_CONNECTION=mysql
+DB_HOST=<server>
+DB_PORT=3306
+DB_DATABASE=<db name>
+DB_USERNAME=<user>>
+DB_PASSWORD=<password>
+
+# Database
+
+  --> New Database:
+
 PhpMyAdmin
 CREATE DATABASE adocaoanimais CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
-Open .env
-DB_CONNECTION=mysql
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_DATABASE=adocaoanimais
-DB_USERNAME=root
-DB_PASSWORD=
+php artisan db:seed -> seed all database *Do not run php artisan db:seed in database that already has data, it will duplicate.
+php artisan migrate:fresh --seed -> delete all and seed again
+
+  --> Already Existing Database:
+
+php artisan db:show
+
+php artisan migrate:status -> see what ran before
+php artisan migrate  -> migrate pendencies
+php artisan db:seed --class=ShelterSeeder -> seed only shelters table
+php artisan db:seed --class=AnimalsSeeder -> seed only animals table
+
+IMPORTANT:
+You cannot fresh seed this project. Seeders are not compatible with posterior migrations and changes! see migration \AdocaoAnimais\database\migrations\2026_12_11_193927_rename_age_to_age_months_in_animals_table.php
+
+Database Structure:
+- 'shelters' (1): id(auto-increment), name, address, zip_code, city, phone, email
+- 'animals' (N): id(auto-increment), name, species, race, gender, age_months, entry_date, description, adopted, shelter_id(FK shelter)
 
 php artisan serve
 
