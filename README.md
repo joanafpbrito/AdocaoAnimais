@@ -1,58 +1,87 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+------------------------------------------------
+# AdoptDontShop 
 
-## About Laravel
+Academic project built with Laravel, Blade and MySql
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+# You will need:
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+0. Visual Studio Code -> https://code.visualstudio.com/download
+1. PHP 8.5 -> https://php.new/install/windows/8.5
+2. Composer -> https://getcomposer.org
+3. XAMPP -> https://www.apachefriends.org/pt_br/download.html
+4. Git -> https://www.github.com
+Laravel documentation -> https://laravel.com/docs
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Verificar instalacao:
+php -v
+composer -V
+laravel -v
+git --version
 
-## Learning Laravel
+# Run the Project
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+git clone https://github.com/joanafpbrito/AdocaoAnimais.git
+cd AdocaoAnimais
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+composer install
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+copy .env.example .env (Windows CMD) or Copy-Item .env.example .env (powershell)
 
-## Agentic Development
+php artisan key:generate
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+# Database
 
-```bash
-composer require laravel/boost --dev
+  --> New Database:
 
-php artisan boost:install
-```
+PhpMyAdmin
+Start MySql in XAMPP
+Open phpMyAdmin
+CREATE DATABASE adocaoanimais CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Open .env
+DB_CONNECTION=mysql
+DB_HOST=<server>
+DB_PORT=3306
+DB_DATABASE=<db name>
+DB_USERNAME=<user>
+DB_PASSWORD=<password>
 
-## Contributing
+php artisan migrate: --seed  --> for empty database
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+php artisan db:seed  --> run all seeders again
 
-## Code of Conduct
+php artisan db:seed --class=ShelterSeeder  --> seed only shelters table
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+php artisan db:seed --class=AnimalSeeder  --> seed only animals table
 
-## Security Vulnerabilities
+php artisan migrate:fresh --seed  --> deletes all existing tables and data and creates again
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+IMPORTANT:
+Never run migrate:fresh on a database containing data you want to preserve.
 
-## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+  --> Already Existing Database:
+
+php artisan db:show
+
+php artisan migrate:status -> see what ran before
+
+php artisan migrate  -> migrate pendencies
+
+
+Database Structure:
+- 'shelters' (1): id(auto-increment), name, address, zip_code, city, phone, email
+- 'animals' (N): id(auto-increment), name, species, race, gender, age_months, entry_date, description, adopted, shelter_id(FK shelter)
+
+php artisan serve
+
+Open in browser
+
+# Routes
+'/'                                    'welcome'
+'/animals'                             'animals.index'
+'/animals/{animal}'                    'animals.show'
+'/shelters'                            'shelters.index'
+'/shelters/{shelter}'                  'shelters.show'
+fallback                               'errors.404'

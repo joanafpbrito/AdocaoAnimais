@@ -1,0 +1,179 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f5f7f6;
+    color: #333;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    background-color: #263f36;
+    color: white;
+    padding: 15px 5%;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+nav > a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+nav ul a {
+    color: #e5eee9;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+nav ul a:hover,
+nav ul a.ativo {
+    color: #a8d5b5;
+}
+
+select {
+    cursor: pointer;
+    border: 1px solid #a8d5b5;
+    border-radius: 6%;
+    padding: 2px 35px;
+    margin-bottom: 5px;
+    color: #263f36;
+}
+
+main {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+    flex: 1;
+}
+
+h1 {
+    color: #263f36;
+    margin-bottom: 25px;
+}
+
+h2 {
+    color: #365b4b;
+    margin-bottom: 15px;
+}
+
+h3 {
+    margin-bottom: 8px;
+}
+
+p {
+    margin-bottom: 10px;
+}
+
+article {
+    background-color: white;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    border: 1px solid #e0e7e2;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+}
+
+article h3 a {
+    color: #365b4b;
+    text-decoration: none;
+}
+
+article h3 a:hover {
+    color: #6b9b7c;
+}
+
+hr {
+    color:#365b4b;
+    margin: 40px 0;
+}
+
+/* Grid layout */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.card-grid {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Alert Card */
+
+.card-alert {
+    padding: 1rem 1rem;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-size: 0.95rem;
+}
+
+.card-alert--info {
+    color: #245579;
+    background-color: #e8f3fa;
+    border-color: #b8d9ed;
+}
+
+.card-alert--warning {
+    color: #795b12;
+    background-color: #fff6dc;
+    border-color: #f0d98c;
+}
+
+.card-alert--error {
+    color: #842d35;
+    background-color: #fbeaec;
+    border-color: #edbdc2;
+}
+
+a {
+    transition: color 0.3s;
+}
+
+main a {
+    color: #477b61;
+}
+
+main a:hover {
+    color: #263f36;
+}
+
+/* Footer */
+
+footer {
+    background-color: #263f36;
+    color: #e5eee9;
+    text-align: center;
+    padding: 18px;
+    margin-top: auto;
+}
+
+footer p {
+    margin: 0;
+    font-size: 0.9rem;
+}
