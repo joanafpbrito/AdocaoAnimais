@@ -1,0 +1,50 @@
+services:
+  web:
+    build:
+      context: .
+      target: web
+    image: adocaoanimais-web:1.0
+    ports:
+      - '127.0.0.1:8080:8080'
+    depends_on:
+      - app
+    volumes:
+      - app-public:/var/www/html/public/storage:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1:8080/robots.txt']
+      interval: 30s
+      timeout: 3s
+      retries: 3
+
+  app:
+    build:
+      context: .
+      target: app
+      args:
+        APP_VERSION: v1.0
+    image: adocaoanimais-app:1.0
+    env_file: .env.docker
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - app-public:/var/www/html/storage/app/public
+    restart: unless-stopped
+
+  db:
+    image: mariadb:11.4
+    env_file:
+      - .env.db
+    volumes:
+      - db-data:/var/lib/mysql
+    restart: unless-stopped
+    healthcheck:
+      test: ['CMD', 'healthcheck.sh', '--connect', '--innodb_initialized']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  db-data:
+  app-public:
