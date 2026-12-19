@@ -18,4 +18,8 @@
 <x-card-alert type="error">
     This card is type error.
 </x-card-alert>
+
+<div>
+    @include('partials.project')
+</div>
 @endsection
