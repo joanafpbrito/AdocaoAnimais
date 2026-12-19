@@ -18,8 +18,7 @@ RUN apk add --no-cache \
         bcmath \
         gd \
         intl \
-        zip \
-        opcache
+        zip
 
 WORKDIR /var/www/html
 
