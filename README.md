@@ -36,7 +36,7 @@ DB_CONNECTION=mysql
 DB_HOST=<server>
 DB_PORT=3306
 DB_DATABASE=<db name>
-DB_USERNAME=<user>>
+DB_USERNAME=<user>
 DB_PASSWORD=<password>
 
 # Database
@@ -66,11 +66,83 @@ Database Structure:
 - 'animals' (N): id(auto-increment), name, species, race, gender, age_months, entry_date, description, adopted, shelter_id(FK shelter)
 
 php artisan serve
+DEFAULT: http://127.0.0.1:8000
 
-# Roots
+# Routes
+
 '/'                                    'welcome'
 '/animals'                             'animals.index'
 '/animals/{animal}'                    'animals.show'
 '/shelters'                            'shelters.index'
 '/shelters/{shelter}'                  'shelters.show'
 fallback                               'errors.404'
+
+
+adopt-dontshop.duckdns.org
+
+# Deployment Infrastructure
+
+Cloud Provider -> Azure
+Virtual Machine -> vm-joana
+Operating System -> Ubuntu Server 24.04.05 LTS
+Container -> Docker and Docker Compose
+Web Server -> Nginx
+HTTPS -> Let's Encrypt /Certbot
+Static IP -> Yes
+
+Useful health monitoring commands:
+
+- hostnamectl
+- uptime
+- free -h
+- df -h
+- sudo ss -tlnp
+- sudo ufw status verbose
+- sudo fail2ban-client status sshd
+- docker compose ps
+- docker stats --no-stream
+
+# Docker Services
+
+app -> Laravel app running with PHP-FPM
+web -> Nginx server
+db -> MariaDB database
+
+# Docker Maintenance 
+
+docker compose exec app php -v -> check installed PHP version
+declared in Dockerfile as BASE
+for new extensions and change php version 
+
+docker compose build app -> rebuild
+docker ocmpose up -d app -> recreate
+
+docker compose ps && docker compose logs db -> check database container
+docker compose pull db -> apply changes in database
+defined in compose.yaml
+
+docker compose exec web nginx -t -> check nginx configuration
+defined in docker/nginx.conf
+
+Environment changes applied in .env.docker e .env.db allways needs proper recreation on affected docker service
+
+docker compose up -d --force-recreate app
+docker compose up -d --force-recreate db
+
+IMPORTANT: .env files should never be uploaded to Git repositories
+
+docker compose exec app composer install -> install dependencies
+docker compose exec app composer update -> update dependencies
+declared and recorded at composer.json and composer.lock 
+
+# Docker Health  
+
+docker compose ps -> check status of all services
+docker compose logs -> view logs from all services
+docker compose logs -f -> view logs in real time
+docker compose logs <servicename> -> view logs from specific service
+docker compose exec app php artisan about -> check Laravel app
+docker compose exec app php artisan db:show -> check database
+
+# Database Backup
+docker compose exec db sh -c 'mariadb-dump -u root -p"$MARIADB_ROOT_PASSWORD" <databasename>' > <databasebackupname>.sql
