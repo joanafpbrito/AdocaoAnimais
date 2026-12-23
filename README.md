@@ -8,67 +8,58 @@ Academic project built with Laravel, Blade and MySql
 
 0. Visual Studio Code -> https://code.visualstudio.com/download
 1. PHP 8.5 -> https://php.new/install/windows/8.5
-2. Composer -> https://getcomposer.org
-3. XAMPP -> https://www.apachefriends.org/pt_br/download.html
-4. Git -> https://www.github.com
-Laravel documentation -> https://laravel.com/docs
+2. Node.js ->  https://nodejs.org
+3. Composer -> https://getcomposer.org
+4. XAMPP -> https://www.apachefriends.org/pt_br/download.html
+5. Git -> https://www.github.com
+6. Laravel -> https://laravel.com/php/docs/installation
 
 Verificar instalacao:
 php -v
 composer -V
 laravel -v
-git --version
+node -v
+npm -v
 
 # Run the Project
 
 git clone https://github.com/joanafpbrito/AdocaoAnimais.git
-cd AdocaoAnimais
+cd adocaoanimais
 
 composer install
 
-copy .env.example .env (Windows CMD) or Copy-Item .env.example .env (powershell)
-
+copy .env.example .env
 php artisan key:generate
-
-# Database
-
-  --> New Database:
-
-PhpMyAdmin
-Start MySql in XAMPP
-Open phpMyAdmin
-CREATE DATABASE adocaoanimais CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 Open .env
 DB_CONNECTION=mysql
 DB_HOST=<server>
 DB_PORT=3306
 DB_DATABASE=<db name>
-DB_USERNAME=<user>
+DB_USERNAME=<user>>
 DB_PASSWORD=<password>
 
-php artisan migrate: --seed  --> for empty database
+# Database
 
-php artisan db:seed  --> run all seeders again
+  --> New Database:
 
-php artisan db:seed --class=ShelterSeeder  --> seed only shelters table
+PhpMyAdmin
+CREATE DATABASE adocaoanimais CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
-php artisan db:seed --class=AnimalSeeder  --> seed only animals table
-
-php artisan migrate:fresh --seed  --> deletes all existing tables and data and creates again
-
-IMPORTANT:
-Never run migrate:fresh on a database containing data you want to preserve.
-
+php artisan db:seed -> seed all database *Do not run php artisan db:seed in database that already has data, it will duplicate.
+php artisan migrate:fresh --seed -> delete all and seed again
 
   --> Already Existing Database:
 
 php artisan db:show
 
 php artisan migrate:status -> see what ran before
-
 php artisan migrate  -> migrate pendencies
+php artisan db:seed --class=ShelterSeeder -> seed only shelters table
+php artisan db:seed --class=AnimalsSeeder -> seed only animals table
 
+IMPORTANT:
+You cannot fresh seed this project. Seeders are not compatible with posterior migrations and changes! see migration \AdocaoAnimais\database\migrations\2026_12_11_193927_rename_age_to_age_months_in_animals_table.php
 
 Database Structure:
 - 'shelters' (1): id(auto-increment), name, address, zip_code, city, phone, email
@@ -76,9 +67,7 @@ Database Structure:
 
 php artisan serve
 
-Open in browser
-
-# Routes
+# Roots
 '/'                                    'welcome'
 '/animals'                             'animals.index'
 '/animals/{animal}'                    'animals.show'
